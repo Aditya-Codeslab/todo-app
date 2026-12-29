@@ -16,6 +16,7 @@ const formatDate = (dateStr) => {
 };
 
 export default function TodoCard({ todo, onToggle, onDelete }) {
+  const priority = todo.priority || 'medium';
   const [toggling, setToggling] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
@@ -63,7 +64,7 @@ export default function TodoCard({ todo, onToggle, onDelete }) {
           title="Delete todo"
           aria-label="Delete todo"
         >
-          {deleting ? '…' : '✕'}
+          {deleting ? 'â€¦' : 'âœ•'}
         </button>
       </div>
 
@@ -72,15 +73,21 @@ export default function TodoCard({ todo, onToggle, onDelete }) {
         <p className="todo-desc">{todo.description}</p>
       )}
 
-      {/* Footer: date + status badge */}
-      <div className="todo-footer">
-        <span className="todo-date">
-          {formatDate(todo.created_at)}
-        </span>
-        <span className={`todo-badge ${todo.is_completed ? 'badge-done' : 'badge-pending'}`}>
-          {todo.is_completed ? 'Completed' : 'Pending'}
-        </span>
-      </div>
+
+      {/* Footer: date + priority + status badge */}
+ <div className="todo-footer">
+  <span className="todo-date">
+    {formatDate(todo.created_at)}
+  </span>
+
+  <span className={`priority-badge priority-${priority}`}>
+    {priority.toUpperCase()}
+  </span>
+
+  <span className={`todo-badge ${todo.is_completed ? 'badge-done' : 'badge-pending'}`}>
+    {todo.is_completed ? 'Completed' : 'Pending'}
+  </span>
+ </div>
     </div>
   );
 }
