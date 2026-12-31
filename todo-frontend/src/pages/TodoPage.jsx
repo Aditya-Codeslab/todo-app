@@ -43,9 +43,9 @@ export default function TodoPage() {
   };
 
   const handleCreate = async (title, description, priority) => {
-  const { data } = await createTodo(title, description, priority);
-  setTodos(prev => [data, ...prev]);
-};
+    const { data } = await createTodo(title, description, priority);
+    setTodos(prev => [data, ...prev]);
+  };
 
   const handleToggle = async (id) => {
     const { data } = await toggleComplete(id);

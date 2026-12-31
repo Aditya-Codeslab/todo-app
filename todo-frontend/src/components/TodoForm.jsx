@@ -2,11 +2,11 @@
 import { useState } from 'react';
 
 export default function TodoForm({ onSubmit }) {
-const [title, setTitle] = useState('');
-const [description, setDescription] = useState('');
-const [priority, setPriority] = useState('medium');
-const [loading, setLoading] = useState(false);
-const [error, setError] = useState('');
+  const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
+  const [priority, setPriority] = useState('medium');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -34,17 +34,21 @@ const [error, setError] = useState('');
 
   return (
     <form className="todo-form" onSubmit={handleSubmit}>
-      <h2 className="todo-form-heading">
-        Add New Todo
-      </h2>
+      <h2 className="todo-form-heading">Add New Todo</h2>
 
-      {error && <p className="form-error">⚠ {error}</p>}
+      {error && (
+        <p className="form-error" role="alert">
+          {error}
+        </p>
+      )}
 
       <div className="form-fields">
+        <label htmlFor="todo-title">Task title</label>
         <input
+          id="todo-title"
           className="form-input"
           type="text"
-          placeholder="What needs to be done? *"
+          placeholder="What needs to be done?"
           value={title}
           onChange={(e) => {
             setTitle(e.target.value);
@@ -52,10 +56,12 @@ const [error, setError] = useState('');
           }}
           disabled={loading}
           maxLength={255}
-          autoFocus
+          required
         />
 
+        <label htmlFor="todo-description">Description</label>
         <input
+          id="todo-description"
           className="form-input"
           type="text"
           placeholder="Add a description (optional)"
@@ -65,7 +71,9 @@ const [error, setError] = useState('');
           maxLength={1000}
         />
 
+        <label htmlFor="todo-priority">Priority</label>
         <select
+          id="todo-priority"
           className="form-input"
           value={priority}
           onChange={(e) => setPriority(e.target.value)}
@@ -77,7 +85,7 @@ const [error, setError] = useState('');
         </select>
 
         <button className="form-submit" type="submit" disabled={loading}>
-          {loading ? 'Adding…' : '+ Add Todo'}
+          {loading ? 'Adding...' : '+ Add Todo'}
         </button>
       </div>
     </form>
